@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://piknikzamani.umitcagdas.com/sitemap.xml
