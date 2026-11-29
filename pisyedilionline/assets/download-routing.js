@@ -33,8 +33,15 @@
     return 'untagged';
   }
 
+  const source = trafficSource();
+  if (source === 'meta' &&
+      params.get('utm_medium') === 'paid_social' &&
+      params.get('utm_campaign') === 'pis_yedili_tr_ios') {
+    storeLink.href = 'https://apps.apple.com/app/apple-store/id6817348276?pt=128447399&ct=pis_yedili_meta_tr_ios&mt=8';
+  }
+
   const measurement = new URL('store-click.html', url);
-  measurement.searchParams.set('source', trafficSource());
+  measurement.searchParams.set('source', source);
 
   function record(mode) {
     if (typeof browser.fetch !== 'function') return;
