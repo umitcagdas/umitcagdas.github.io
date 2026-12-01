@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const languageOrder = ["tr", "en", "de", "fr", "nl", "es", "it", "el", "sq"];
+  const languageOrder = ["tr", "en", "de", "fr", "nl", "es", "it", "el", "sq", "ru"];
   const pageTranslations = window.PistiPageI18n || {};
   const supportedLanguages = languageOrder.filter(
     (language) => pageTranslations[language],
@@ -16,6 +16,7 @@
     it: "it_IT",
     el: "el_GR",
     sq: "sq_AL",
+    ru: "ru_RU",
   };
   const commonCopy = {
     tr: {
@@ -152,6 +153,21 @@
       "footer.developer": "Zhvilluesi: Ümit Çağdaş",
       "footer.personal": "Faqja personale",
       "footer.supportTitle": "Mbështetja e Pişti: Online",
+    },
+    ru: {
+      "aria.home": "Главная страница «Пишти Онлайн»",
+      "aria.sections": "Разделы страницы",
+      "nav.home": "Главная",
+      "nav.features": "Возможности",
+      "nav.screens": "Экраны игры",
+      "nav.updates": "Что нового",
+      "nav.support": "Поддержка",
+      "nav.privacy": "Конфиденциальность",
+      "nav.accountDeletion": "Удаление аккаунта",
+      "footer.privacy": "Политика конфиденциальности",
+      "footer.developer": "Разработчик: Ümit Çağdaş",
+      "footer.personal": "Личный сайт",
+      "footer.supportTitle": "Поддержка «Пишти Онлайн»",
     },
   };
 
@@ -298,6 +314,7 @@
   }
 
   function localizeScreenImages(language) {
+    if (language === "ru") return;
     const screenNames = ["gameplay", "main-menu", "leaderboard"];
     document
       .querySelectorAll('[data-i18n-html="screens"] .screen-card img')
@@ -348,6 +365,7 @@
       it: "Italiano",
       el: "Ελληνικά",
       sq: "Shqip",
+      ru: "Русский",
     };
     for (const optionLanguage of supportedLanguages) {
       const option = document.createElement("option");

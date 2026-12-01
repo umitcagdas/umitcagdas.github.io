@@ -5,8 +5,9 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const coreLanguages = ["tr", "en", "de", "el", "sq"];
-const marketingLanguages = ["tr", "en", "de", "fr", "nl", "es", "it", "el", "sq"];
+const coreLanguages = ["tr", "en", "de", "el", "sq", "ru"];
+const screenshotLanguages = ["tr", "en", "de", "fr", "nl", "es", "it", "el", "sq"];
+const marketingLanguages = [...screenshotLanguages, "ru"];
 const localizedScreenNames = ["gameplay", "main-menu", "leaderboard"];
 
 function read(relativePath) {
@@ -123,7 +124,7 @@ for (const htmlPath of [...pages.map((page) => page.html), "pistionline/updates/
   }
 }
 
-for (const language of marketingLanguages) {
+for (const language of screenshotLanguages) {
   for (const screenName of localizedScreenNames) {
     const screenPath = path.join(
       root,
@@ -163,7 +164,7 @@ assert.deepEqual(
   [...updatesHtml.matchAll(/data-language-panel="([^"]+)"/g)].map(
     (match) => match[1],
   ),
-  ["tr", "en", "de", "el", "sq", "fr", "nl", "es", "it"],
+  ["tr", "en", "de", "el", "sq", "fr", "nl", "es", "it", "ru"],
   "updates language panels",
 );
 assert.deepEqual(
@@ -267,6 +268,15 @@ function runCore({ query = "", storedLanguage = null, browserLanguages = [] }) {
 
 assert.equal(runCore({ query: "?lang=en" }).document.documentElement.lang, "en");
 assert.equal(
+  runCore({ browserLanguages: ["ru-RU", "en-US"] }).document.documentElement.lang,
+  "ru",
+);
+assert.equal(
+  runCore({ query: "?lang=ru", storedLanguage: "tr" }).document.documentElement.lang,
+  "ru",
+);
+assert.match(updatesHtml, /data-language-panel="ru"[\s\S]*Версия 1\.2\.4/);
+assert.equal(
   runCore({ storedLanguage: "de", browserLanguages: ["el-GR"] }).document
     .documentElement.lang,
   "de",
@@ -296,4 +306,4 @@ assert.equal(
   "localized screen fallback",
 );
 
-console.log("Pisti site i18n contract passed for nine marketing locales and five pages.");
+console.log("Pisti site i18n contract passed for ten marketing locales and five pages.");
