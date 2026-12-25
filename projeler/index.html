@@ -34,6 +34,58 @@
     </noscript>
     <link rel="stylesheet" href="../assets/portfolio.css?v=20261002-pisyedili" />
     <link rel="stylesheet" href="./assets/projects.css" />
+    <style>
+      .game-directory { margin-bottom: clamp(4rem, 7vw, 6rem); }
+      .game-directory h2 {
+        margin: 0 0 1.25rem;
+        font: 650 clamp(2rem, 4vw, 3.6rem)/1 var(--display);
+        letter-spacing: -.05em;
+      }
+      .game-directory ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+        column-gap: 3rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .game-directory li, .game-directory .stores {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .5rem;
+      }
+      .game-directory li {
+        justify-content: space-between;
+        padding: .75rem 0;
+        border-top: 1px solid var(--line-light);
+      }
+      .game-directory li > a {
+        padding: .5rem 0;
+        font: 700 1rem/1.25 var(--display);
+        text-underline-offset: .2em;
+        text-decoration-color: var(--line-light);
+      }
+      .game-directory li > a:hover { text-decoration-color: currentColor; }
+      .game-directory .stores a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: .5rem 1rem;
+        background: var(--ink);
+        color: var(--white);
+        border-radius: 999px;
+        font-weight: 750;
+        font-size: .8rem;
+        text-decoration: none;
+      }
+      .game-directory .stores a:hover { color: var(--accent); }
+      .game-directory a:focus-visible { outline-color: var(--violet); }
+      @media (max-width: 30rem) {
+        .game-directory li { display: block; }
+        .game-directory li > a { display: inline-block; margin-bottom: .3rem; }
+      }
+    </style>
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -84,6 +136,7 @@
         </a>
         <nav class="site-nav" aria-label="Ana menü">
           <a href="../">Ana sayfa</a>
+          <a href="#oyunlar">Oyunlar</a>
           <a href="../hakkimda/">Hakkımda</a>
           <a href="../#iletisim">İletişim</a>
         </nav>
@@ -101,9 +154,8 @@
           <h1>Projeler</h1>
           <div class="projects-hero-bottom">
             <p>
-              Kurumsal operasyonları yöneten B2B sistemlerinden App Store'da
-              yayınlanan oyunlara; farklı ihtiyaçlar için geliştirdiğim gerçek
-              ürün ve platformlar.
+              Burada kurumsal yazılımlarımı, uygulamalarımı ve oyunlarımı
+              inceleyebilirsiniz. <a href="#oyunlar">Oyunları indirmek için mağaza bağlantılarına gidin.</a>
             </p>
             <a class="button button-accent" href="../hakkimda/">
               Geliştirici profili <span aria-hidden="true">↗</span>
@@ -123,6 +175,75 @@
 
       <section class="projects-showcase section">
         <div class="shell">
+          <section id="oyunlar" class="game-directory" aria-labelledby="game-directory-title">
+            <h2 id="game-directory-title">Yayındaki 10 oyun</h2>
+            <ul>
+              <li>
+                <a href="https://pisti.umitcagdas.com/">Pişti: Online Oyna</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6785009534" aria-label="Pişti: Online Oyna · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                  <a href="https://play.google.com/store/apps/details?id=com.umitcagdas.pistionline" aria-label="Pişti: Online Oyna · Google Play" target="_blank" rel="noopener noreferrer">Google Play</a>
+                </span>
+              </li>
+              <li>
+                <a href="https://pisyedili.umitcagdas.com/">Pis Yedili - Online</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6817348276" aria-label="Pis Yedili - Online · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                  <a href="https://play.google.com/store/apps/details?id=com.cagdasbt.pisyedilionline" aria-label="Pis Yedili - Online · Google Play" target="_blank" rel="noopener noreferrer">Google Play</a>
+                </span>
+              </li>
+              <li>
+                <a href="https://tavla.umitcagdas.com/">Tavla: Online</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6815098505" aria-label="Tavla: Online · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                  <a href="https://play.google.com/store/apps/details?id=com.cagdasbt.tavlaonline" aria-label="Tavla: Online · Google Play" target="_blank" rel="noopener noreferrer">Google Play</a>
+                </span>
+              </li>
+              <li>
+                <a href="https://batak.umitcagdas.com/">Batak: Online</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6809135632" aria-label="Batak: Online · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                </span>
+              </li>
+              <li>
+                <a href="https://batakoffline.umitcagdas.com/">Batak (İnternetsiz)</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6773098179" aria-label="Batak (İnternetsiz) · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                </span>
+              </li>
+              <li>
+                <a href="https://ellibir.umitcagdas.com/">51 Online: Elli Bir</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6817375783" aria-label="51 Online: Elli Bir · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                </span>
+              </li>
+              <li>
+                <a href="https://11metre.umitcagdas.com/">11 Metre</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6834427224" aria-label="11 Metre · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                </span>
+              </li>
+              <li>
+                <a href="https://marketsim.umitcagdas.com/tr/">Mahalle Marketi</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6826906067" aria-label="Mahalle Marketi · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                </span>
+              </li>
+              <li>
+                <a href="https://paketlegonder.umitcagdas.com/?lang=tr">Paketle &amp; Gönder</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6829047820" aria-label="Paketle &amp; Gönder · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                </span>
+              </li>
+              <li>
+                <a href="https://hexforge.umitcagdas.com/">HexForge Arena</a>
+                <span class="stores">
+                  <a href="https://apps.apple.com/app/id6838192741" aria-label="HexForge Arena · App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+                </span>
+              </li>
+            </ul>
+          </section>
+
           <div class="section-heading">
             <p class="section-label"><span>01</span> Bağımsız ürünler</p>
             <h2>Mobil, masaüstü ve oyun projelerim.</h2>
@@ -168,36 +289,48 @@
               </a>
               <div class="project-featured-copy">
                 <p class="project-kind">Çevrim içi mobil oyun</p>
-                <h2>Pişti: Online</h2>
-                <p>Klasik Pişti oyununu canlı rakipler, hızlı eşleşme, lig ve liderlik akışıyla mobilde sunan oyun.</p>
+                <h2>Pişti: Online Oyna</h2>
+                <p>Özel masada bir arkadaşınla Pişti oyna veya hızlı eşleşmeye katılıp haftalık ligde yarış.</p>
                 <p class="project-role"><strong>Rol:</strong> Oyun ve yazılım geliştirici</p>
                 <ul class="tag-list" aria-label="Pişti Online doğrulanmış özellikleri">
-                  <li>iPhone</li>
-                  <li>Çok oyunculu</li>
-                  <li>Canlı API</li>
+                  <li>iPhone ve iPad</li>
+                  <li>Android</li>
+                  <li>2 kişi</li>
                 </ul>
                 <div class="project-link-row">
                   <a class="project-arrow-link" href="https://pisti.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
-                  <a
-                    class="project-arrow-link"
-                    href="https://apps.apple.com/app/id6785009534"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    App Store <span aria-hidden="true">↗</span>
-                  </a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6785009534" aria-label="Pişti: Online Oyna · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://play.google.com/store/apps/details?id=com.umitcagdas.pistionline" aria-label="Pişti: Online Oyna · Google Play" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </article>
 
             <article class="project-featured project-featured-pis-yedili">
-              <a class="project-featured-visual" href="https://pisyedili.umitcagdas.com/"><img class="project-phone-shot" src="../pisyedilionline/assets/gameplay.webp" alt="Pis Yedili Online dört kişilik oyun masası" loading="lazy"></a>
-              <div class="project-featured-copy"><p class="project-kind">Çevrim içi mobil oyun · App Store’da</p><h2>Pis Yedili: Online</h2><p>Klasik Pis Yedili’yi 2, 3 ve 4 kişilik masalar, botlarla eşleşme, arkadaşlar ve kart koleksiyonlarıyla buluşturan oyun.</p><p class="project-role"><strong>Rol:</strong> Ürün, oyun ve yazılım geliştirici</p><ul class="tag-list"><li>iPhone ve iPad</li><li>Çok oyunculu</li><li>Dokuz dil</li></ul><div class="project-link-row"><a class="project-arrow-link" href="https://pisyedili.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a></div></div>
+              <a class="project-featured-visual" href="https://pisyedili.umitcagdas.com/">
+                <span class="project-index">03</span>
+                <img class="project-phone-shot" src="../pisyedilionline/assets/gameplay.webp" alt="Pis Yedili Online dört kişilik oyun masası" loading="lazy">
+              </a>
+              <div class="project-featured-copy">
+                <p class="project-kind">Çevrim içi mobil oyun</p>
+                <h2>Pis Yedili - Online</h2>
+                <p>İki, üç veya dört kişilik masalarda arkadaşlarınla oyna. Yedili atarak cezayı sıradaki oyuncuya aktar.</p>
+                <p class="project-role"><strong>Rol:</strong> Ürün, oyun ve yazılım geliştirici</p>
+                <ul class="tag-list" aria-label="Pis Yedili Online özellikleri">
+                  <li>iPhone ve iPad</li>
+                  <li>Android</li>
+                  <li>2-4 kişi</li>
+                </ul>
+                <div class="project-link-row">
+                  <a class="project-arrow-link" href="https://pisyedili.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6817348276" aria-label="Pis Yedili - Online · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://play.google.com/store/apps/details?id=com.cagdasbt.pisyedilionline" aria-label="Pis Yedili - Online · Google Play" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </article>
 
             <article class="project-featured project-featured-batak-online">
               <a class="project-featured-visual" href="https://batak.umitcagdas.com/">
-                <span class="project-index">03</span>
+                <span class="project-index">04</span>
                 <img
                   class="project-phone-shot"
                   src="../batakonline/assets/screens/01-gercek-oyun-deneyimi.webp"
@@ -217,15 +350,18 @@
                 <ul class="tag-list" aria-label="Batak Online doğrulanmış özellikleri">
                   <li>iPhone</li>
                   <li>Çok oyunculu</li>
-                  <li>ASP.NET Core</li>
+                  <li>Özel oda</li>
                 </ul>
-                <a class="project-arrow-link" href="https://batak.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                <div class="project-link-row">
+                  <a class="project-arrow-link" href="https://batak.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6809135632" aria-label="Batak: Online · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
 
             <article class="project-featured project-featured-batak">
               <a class="project-featured-visual" href="https://batakoffline.umitcagdas.com/">
-                <span class="project-index">04</span>
+                <span class="project-index">05</span>
                 <img
                   class="project-phone-shot"
                   src="../batakoyunu/assets/main-menu.webp"
@@ -237,8 +373,8 @@
               </a>
               <div class="project-featured-copy">
                 <p class="project-kind">Tek oyunculu mobil oyun</p>
-                <h2>Batak Oyunu</h2>
-                <p>Bot rakiplerle oynanan klasik Batak deneyimini sade ve mobil odaklı bir akışta sunan oyun.</p>
+                <h2>Batak (İnternetsiz)</h2>
+                <p>İnternet bağlantısı olmadan üç bilgisayar rakibine karşı İhaleli Batak veya Koz Maça oyna.</p>
                 <p class="project-role"><strong>Rol:</strong> Oyun ve yazılım geliştirici</p>
                 <ul class="tag-list" aria-label="Batak Oyunu doğrulanmış özellikleri">
                   <li>iPhone</li>
@@ -247,14 +383,7 @@
                 </ul>
                 <div class="project-link-row">
                   <a class="project-arrow-link" href="https://batakoffline.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
-                  <a
-                    class="project-arrow-link"
-                    href="https://apps.apple.com/app/batak-oyunu/id6773098179"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    App Store <span aria-hidden="true">↗</span>
-                  </a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6773098179" aria-label="Batak (İnternetsiz) · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </article>
@@ -266,7 +395,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span class="project-index">05</span>
+                <span class="project-index">06</span>
                 <div class="budget-bars project-budget-bars" aria-hidden="true">
                   <span></span><span></span><span></span><span></span><span></span>
                 </div>
@@ -300,7 +429,7 @@
             </article>
             <article class="project-featured project-featured-tavla">
               <a class="project-featured-visual" href="https://tavla.umitcagdas.com/">
-                <span class="project-index">06</span>
+                <span class="project-index">07</span>
                 <img
                   class="project-phone-shot"
                   src="../tavlaonline/assets/gameplay.webp"
@@ -316,32 +445,41 @@
                 <p>Klasik Türk tavlasını dikey masa, akıcı pul hareketleri, hızlı eşleşme, özel masalar ve lig ilerlemesiyle bir araya getiren oyun.</p>
                 <p class="project-role"><strong>Rol:</strong> Ürün, oyun ve yazılım geliştirici</p>
                 <ul class="tag-list" aria-label="Tavla Online özellikleri">
-                  <li>iOS</li>
-                  <li>Flutter</li>
-                  <li>Çok oyunculu</li>
+                  <li>iPhone ve iPad</li>
+                  <li>Android</li>
+                  <li>2 kişi</li>
                 </ul>
-                <a class="project-arrow-link" href="https://tavla.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                <div class="project-link-row">
+                  <a class="project-arrow-link" href="https://tavla.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6815098505" aria-label="Tavla: Online · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://play.google.com/store/apps/details?id=com.cagdasbt.tavlaonline" aria-label="Tavla: Online · Google Play" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
 
             <article class="project-featured project-featured-elli-bir">
               <a class="project-featured-visual" href="https://ellibir.umitcagdas.com/">
+                <span class="project-index">08</span>
                 <img class="project-phone-shot" src="./assets/elli-bir.webp" width="540" height="1171" loading="lazy" alt="Elli Bir oyununda dört kişilik kart masası">
               </a>
               <div class="project-featured-copy">
-                <p class="project-kind">Çevrim içi iskambil oyunu</p>
+                <p class="project-kind">iPhone ve iPad · Çevrim içi iskambil oyunu</p>
                 <h2>51 Online: Elli Bir</h2>
                 <p>Dört kişilik Elli Bir masasında hızlı eşleşmeye katıl veya arkadaşlarınla özel oda aç.</p>
-                <a class="project-arrow-link" href="https://ellibir.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                <div class="project-link-row">
+                  <a class="project-arrow-link" href="https://ellibir.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6817375783" aria-label="51 Online: Elli Bir · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
 
             <article class="project-featured project-featured-101-okey">
               <a class="project-featured-visual" href="https://yuzbir.umitcagdas.com/">
+                <span class="project-index">09</span>
                 <img class="project-phone-shot" src="./assets/101-okey.webp" width="390" height="744" loading="lazy" alt="101 Okey oyununda taşlar ve ıstaka">
               </a>
               <div class="project-featured-copy">
-                <p class="project-kind">Çevrim içi masa oyunu</p>
+                <p class="project-kind">Çevrim içi masa oyunu · Test aşamasında</p>
                 <h2>101 Okey: Online</h2>
                 <p>Taşlarını sırala, perlerini aç ve çevrim içi 101 masasında arkadaşlarınla oyna.</p>
                 <a class="project-arrow-link" href="https://yuzbir.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
@@ -350,18 +488,23 @@
 
             <article class="project-featured">
               <a class="project-featured-visual" href="https://hexforge.umitcagdas.com/">
+                <span class="project-index">10</span>
                 <img class="project-wide-shot" src="./assets/hexforge.webp" width="1280" height="854" loading="lazy" alt="HexForge Arena savaş alanı">
               </a>
               <div class="project-featured-copy">
-                <p class="project-kind">Çevrim içi strateji oyunu</p>
+                <p class="project-kind">iPhone ve iPad · Strateji oyunu · İngilizce</p>
                 <h2>HexForge Arena</h2>
                 <p>Arenada kaynak topla, büyülerini kullan ve sıra tabanlı düelloda rakibinin kulesini hedefle.</p>
-                <a class="project-arrow-link" href="https://hexforge.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                <div class="project-link-row">
+                  <a class="project-arrow-link" href="https://hexforge.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6838192741" aria-label="HexForge Arena · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
 
             <article class="project-featured">
               <a class="project-featured-visual" href="https://supersoccer.umitcagdas.com/">
+                <span class="project-index">11</span>
                 <img class="project-wide-shot" src="./assets/super-soccer.webp" width="1500" height="690" loading="lazy" alt="Super Soccer 2026 antrenman sahası">
               </a>
               <div class="project-featured-copy">
@@ -374,37 +517,49 @@
 
             <article class="project-featured project-featured-11-metre">
               <a class="project-featured-visual" href="https://11metre.umitcagdas.com/">
+                <span class="project-index">12</span>
                 <img src="./assets/11-metre.png" width="256" height="256" loading="lazy" alt="11 Metre penaltı oyununun amblemi">
               </a>
               <div class="project-featured-copy">
-                <p class="project-kind">Çevrim içi penaltı düellosu</p>
+                <p class="project-kind">iPhone, iPad ve web · Penaltı düellosu</p>
                 <h2>11 Metre</h2>
                 <p>Şutunu köşeye gönder, sıra kaleye geçtiğinde rakibinin vuruşunu kurtar.</p>
-                <a class="project-arrow-link" href="https://11metre.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                <div class="project-link-row">
+                  <a class="project-arrow-link" href="https://11metre.umitcagdas.com/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6834427224" aria-label="11 Metre · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
 
             <article class="project-featured">
               <a class="project-featured-visual" href="https://paketlegonder.umitcagdas.com/?lang=tr">
-                <img src="../paketle-gonder/workshop.webp" width="1440" height="720" loading="lazy" alt="Paketle &amp; Gönder’in paketleme atölyesi">
+                <span class="project-index">13</span>
+                <img class="project-wide-shot" src="../paketle-gonder/workshop.webp" width="1440" height="720" loading="lazy" alt="Paketle &amp; Gönder’in paketleme atölyesi">
               </a>
               <div class="project-featured-copy">
-                <p class="project-kind">Mobil bulmaca oyunu · App Store’da</p>
+                <p class="project-kind">iPhone ve iPad · Bulmaca oyunu</p>
                 <h2>Paketle &amp; Gönder</h2>
                 <p>200 bölüm boyunca ürünleri döndürüp kutuya yerleştirerek her siparişi gönderime hazırla.</p>
-                <a class="project-arrow-link" href="https://paketlegonder.umitcagdas.com/?lang=tr">Proje sayfası <span aria-hidden="true">↗</span></a>
+                <div class="project-link-row">
+                  <a class="project-arrow-link" href="https://paketlegonder.umitcagdas.com/?lang=tr">Proje sayfası <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6829047820" aria-label="Paketle &amp; Gönder · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
 
             <article class="project-featured">
               <a class="project-featured-visual" href="https://marketsim.umitcagdas.com/tr/">
-                <img src="../mahallemarketi/assets/hero.webp" width="1672" height="941" loading="lazy" alt="Mahalle Marketi oyunundaki dükkân">
+                <span class="project-index">14</span>
+                <img class="project-wide-shot" src="../mahallemarketi/assets/hero.webp" width="1672" height="941" loading="lazy" alt="Mahalle Marketi oyunundaki dükkân">
               </a>
               <div class="project-featured-copy">
-                <p class="project-kind">iPhone · Market simülasyonu</p>
+                <p class="project-kind">iPhone, iPad ve Mac · Market simülasyonu</p>
                 <h2>Mahalle Marketi</h2>
                 <p>Mahalle marketinde sipariş ver, rafları doldur ve müşterilerin alışverişini kasada tamamla.</p>
-                <a class="project-arrow-link" href="https://marketsim.umitcagdas.com/tr/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                <div class="project-link-row">
+                  <a class="project-arrow-link" href="https://marketsim.umitcagdas.com/tr/">Proje sayfası <span aria-hidden="true">↗</span></a>
+                  <a class="project-arrow-link" href="https://apps.apple.com/app/id6826906067" aria-label="Mahalle Marketi · App Store" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
 
@@ -554,6 +709,7 @@
           <a href="https://github.com/umitcagdas" target="_blank" rel="me noopener noreferrer">GitHub ↗</a>
           <a href="https://tr.linkedin.com/in/umitcagdas" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a>
           <a href="https://apps.apple.com/tr/developer/umit-cagdas/id1896664519" target="_blank" rel="me noopener noreferrer">App Store ↗</a>
+          <a href="https://play.google.com/store/apps/developer?id=%C3%9Cmit+%C3%87a%C4%9Fda%C5%9F" target="_blank" rel="me noopener noreferrer">Google Play ↗</a>
           <a href="mailto:umitcagdas@gmail.com">E-posta ↗</a>
         </div>
         <p class="copyright">© 2026 Ümit Çağdaş</p>
