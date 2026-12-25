@@ -9,19 +9,11 @@
   },
   "routes": [
     {
-      "pattern": "umitcagdas.com/projeler",
+      "pattern": "umitcagdas.com/*",
       "zone_name": "umitcagdas.com"
     },
     {
-      "pattern": "umitcagdas.com/projeler/*",
-      "zone_name": "umitcagdas.com"
-    },
-    {
-      "pattern": "www.umitcagdas.com/projeler",
-      "zone_name": "umitcagdas.com"
-    },
-    {
-      "pattern": "www.umitcagdas.com/projeler/*",
+      "pattern": "www.umitcagdas.com/*",
       "zone_name": "umitcagdas.com"
     }
   ],

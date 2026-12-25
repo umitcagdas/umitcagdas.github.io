@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-en="Download Pis Yedili: Online | App Store">Pis Yedili: Online’ı İndir | App Store</title>
-  <meta name="description" content="Pis Yedili: Online’ı iPhone veya iPad için App Store’dan indir.">
+  <title data-en="Download Pis Yedili: Online">Pis Yedili: Online’ı İndir</title>
+  <meta name="description" content="Pis Yedili: Online’ı iPhone, iPad ve Android için indir.">
   <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#061413">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -12,7 +12,7 @@
   <link rel="icon" type="image/webp" href="../assets/download-icon.webp">
   <link rel="stylesheet" href="../assets/site.css?v=20261002">
   <script src="../assets/legacy-redirect.js" defer></script>
-  <script src="../assets/download-routing.js?v=2" defer></script>
+  <script src="../assets/download-routing.js?v=3" defer></script>
   <style>
     .download-page {
       min-height: 100vh;
@@ -86,17 +86,25 @@
       vertical-align: 0.18em;
     }
 
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 29px;
+    }
+
     .download-cta {
       min-height: 65px;
       gap: 28px;
-      margin-top: 29px;
       padding-inline: 22px;
       border-radius: 13px;
       font-size: 1.05rem;
     }
 
     .download-cta:hover {
+      border-color: var(--gold-soft);
       background: var(--gold-soft);
+      color: #211205;
     }
 
     #device-status:empty {
@@ -183,7 +191,7 @@
   </header>
   <main class="download-main download-width" aria-labelledby="download-title">
     <div>
-      <p class="eyebrow" data-en="For iPhone and iPad">iPhone ve iPad için</p>
+      <p class="eyebrow" data-en="For iPhone, iPad and Android">iPhone, iPad ve Android için</p>
       <h1 id="download-title">
         <span data-en="Take your seat.">Masana otur.</span>
         <span data-en="Play your last card.">Son kartını oyna.</span>
@@ -194,10 +202,16 @@
         <li data-en="Private rooms with friends">Arkadaşlarla özel oda</li>
         <li data-en="Practice with bots">Botlarla pratik</li>
       </ul>
-      <a class="button primary download-cta" id="app-store-link" href="https://apps.apple.com/app/id6817348276">
-        <span data-en="Download on the App Store">App Store’dan indir</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div class="download-actions">
+        <a class="button primary download-cta" id="app-store-link" href="https://apps.apple.com/app/id6817348276">
+          <span data-en="Download on the App Store">App Store’dan indir</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="button primary download-cta" id="google-play-link" href="https://play.google.com/store/apps/details?id=com.cagdasbt.pisyedilionline">
+          <span data-en="Get it on Google Play">Google Play’den indir</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
       <p class="hero-note" id="device-status" role="status"></p>
     </div>
     <figure class="download-preview">

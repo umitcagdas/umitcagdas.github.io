@@ -1,0 +1,16 @@
+{
+  "name": "game-store-pages",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-21",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "routes": [
+    { "pattern": "batak.umitcagdas.com/*", "zone_name": "umitcagdas.com" },
+    { "pattern": "pisyedili.umitcagdas.com/*", "zone_name": "umitcagdas.com" },
+    { "pattern": "hexforge.umitcagdas.com/*", "zone_name": "umitcagdas.com" }
+  ],
+  "build": { "command": "node prepare-assets.mjs" },
+  "assets": { "directory": ".public", "binding": "ASSETS", "html_handling": "none",
+    "not_found_handling": "none", "run_worker_first": true }
+}

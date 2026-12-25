@@ -18,8 +18,12 @@
     }
   }
 
-  const storeLink = page.getElementById('app-store-link');
-  if (!storeLink || url.hostname !== 'pisyedili.umitcagdas.com') return;
+  if (url.hostname !== 'pisyedili.umitcagdas.com') return;
+
+  const stores = {
+    'app-store': page.getElementById('app-store-link'),
+    'google-play': page.getElementById('google-play-link')
+  };
 
   function trafficSource() {
     const source = (params.get('utm_source') || '').toLowerCase();
@@ -34,18 +38,32 @@
   }
 
   const source = trafficSource();
-  if (source === 'meta' &&
-      params.get('utm_medium') === 'paid_social' &&
-      params.get('utm_campaign') === 'pis_yedili_tr_ios') {
-    storeLink.href = 'https://apps.apple.com/app/apple-store/id6817348276?pt=128447399&ct=pis_yedili_meta_tr_ios&mt=8';
+  const campaign = params.get('utm_campaign');
+  const isMetaAd = source === 'meta' && params.get('utm_medium') === 'paid_social';
+  const appStore = stores['app-store'];
+  if (appStore && isMetaAd && campaign === 'pis_yedili_tr_ios') {
+    appStore.href = 'https://apps.apple.com/app/apple-store/id6817348276?pt=128447399&ct=pis_yedili_meta_tr_ios&mt=8';
+  }
+
+  const googlePlay = stores['google-play'];
+  if (googlePlay && isMetaAd && campaign === 'pis_yedili_tr_android') {
+    const target = new URL(googlePlay.href);
+    const referrer = new URLSearchParams({
+      utm_source: 'meta',
+      utm_medium: 'paid_social',
+      utm_campaign: campaign
+    });
+    target.searchParams.set('referrer', referrer.toString());
+    googlePlay.href = target.href;
   }
 
   const measurement = new URL('store-click.html', url);
   measurement.searchParams.set('source', source);
 
-  function record(mode) {
+  function record(mode, store) {
     if (typeof browser.fetch !== 'function') return;
     measurement.searchParams.set('mode', mode);
+    measurement.searchParams.set('store', store);
     browser.fetch(measurement.href, {
       keepalive: true,
       cache: 'no-store',
@@ -54,20 +72,27 @@
     }).catch(() => {});
   }
 
-  storeLink.addEventListener('click', () => record('manual'), { once: true });
+  for (const [store, link] of Object.entries(stores)) {
+    if (link) link.addEventListener('click', () => record('manual', store), { once: true });
+  }
 
   const device = browser.navigator;
   const isAppleMobile = /iPhone|iPad|iPod/i.test(device.userAgent) ||
     (/Mac/i.test(device.platform || '') && Number(device.maxTouchPoints) > 1);
+  let store;
+  if (/Android/i.test(device.userAgent)) store = 'google-play';
+  else if (isAppleMobile) store = 'app-store';
 
-  if (isAppleMobile && params.get('manual') !== '1') {
-    const status = page.getElementById('device-status');
-    if (status) {
-      status.textContent = isTurkish
-        ? 'App Store açılıyor. Açılmazsa aşağıdaki düğmeye dokun.'
-        : 'Opening the App Store. If it does not open, tap the button below.';
-    }
-    record('auto');
-    browser.location.replace(storeLink.href);
+  const storeLink = stores[store];
+  if (!storeLink || params.get('manual') === '1') return;
+
+  const status = page.getElementById('device-status');
+  if (status) {
+    const name = store === 'google-play' ? 'Google Play' : 'App Store';
+    status.textContent = isTurkish
+      ? `${name} açılıyor. Gerekirse mağaza düğmesine dokun.`
+      : `Opening ${name}. Tap the store button if needed.`;
   }
+  record('auto', store);
+  browser.location.replace(storeLink.href);
 })(window);

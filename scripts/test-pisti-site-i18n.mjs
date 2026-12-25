@@ -182,9 +182,9 @@ assert.deepEqual(
     "Versión 1.1.7",
     "Versione 1.1.7",
   ],
-  "updates latest release per locale",
+  "updates archive entries per locale",
 );
-assert.match(updatesHtml, /Pişti: Online 1\.1\.7/, "updates footer version");
+assert.doesNotMatch(updatesHtml, /class="release-latest"|Pişti: Online 1\.1\.7/, "archived notes must not claim the current version");
 for (const language of marketingLanguages) {
   assert.ok(updates[language].meta?.title, `updates: ${language} title`);
   for (const key of [
@@ -196,6 +196,7 @@ for (const language of marketingLanguages) {
     "title",
     "intro",
     "appStore",
+    "googlePlay",
     "marketingSite",
   ]) {
     assert.ok(updates[language].copy?.[key], `updates: ${language}.${key}`);

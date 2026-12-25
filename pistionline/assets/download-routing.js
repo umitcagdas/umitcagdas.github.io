@@ -51,12 +51,27 @@
   }
 
   function start(browser) {
+    const language = new URLSearchParams(browser.location.search).get('lang') || 'tr';
+    const english = /^en(?:-|$)/i.test(language);
+    if (english) {
+      const page = browser.document;
+      page.documentElement.lang = 'en';
+      for (const element of page.querySelectorAll('[data-en]')) element.textContent = element.dataset.en;
+      page.querySelector('.stores').setAttribute('aria-label', 'Download options');
+      page.querySelector('.screen img').alt = 'A Pişti Online game table';
+      for (const link of page.querySelectorAll('a.brand, footer a')) {
+        const url = new URL(link.href);
+        url.searchParams.set('lang', 'en');
+        link.href = url.href;
+      }
+    }
     const target = destination(browser.navigator, browser.location.search);
     const status = browser.document.getElementById('device-status');
     if (status && target) {
-      status.textContent = target === stores.ios
-        ? 'App Store açılıyor. Açılmazsa aşağıdaki bağlantıya dokunabilirsin.'
-        : 'Google Play açılıyor. Açılmazsa aşağıdaki bağlantıya dokunabilirsin.';
+      const name = target === stores.ios ? 'App Store' : 'Google Play';
+      status.textContent = english
+        ? 'Opening ' + name + '. Tap the store button if needed.'
+        : name + ' açılıyor. Açılmazsa aşağıdaki bağlantıya dokunabilirsin.';
     }
     if (target) {
       browser.location.replace(target);

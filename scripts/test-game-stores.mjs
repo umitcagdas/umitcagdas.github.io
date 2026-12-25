@@ -17,7 +17,10 @@ for (const [id, pkg, dir] of apps) {
   assert(catalog.includes(ios), ios);
   if (!pkg) continue;
   const android = "https://play.google.com/store/apps/details?id=" + pkg;
-  for (const content of [catalog, get(dir + "/index.html"), get(dir + "/assets/i18n-home.js")]) {
+  const pages = [catalog, get(dir + "/index.html"), get(dir + "/assets/i18n-home.js")];
+  if (dir !== "tavlaonline") pages.push(get(dir + "/updates/index.html"), get(dir + "/indir/index.html"));
+  if (dir === "pisyedilionline") pages.push(get(dir + "/assets/i18n-updates.js"));
+  for (const content of pages) {
     assert(content.includes(ios) && content.includes(android), dir);
     assert.doesNotMatch(content, /iOS için hazırlanıyor|In development for iOS|App Store link coming soon/);
   }

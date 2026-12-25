@@ -8,3 +8,7 @@ writeFileSync(new URL('index.html', directory), page);
 cpSync(new URL('../../projeler/assets/', import.meta.url), new URL('assets/', directory), {
   recursive: true,
 });
+
+const home = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+writeFileSync(new URL('./.public/index.html', import.meta.url),
+  home.replaceAll('https://umitcagdas.github.io/', 'https://umitcagdas.com/'));
