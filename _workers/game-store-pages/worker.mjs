@@ -14,6 +14,7 @@ export function assetFor(request) {
   if (pathname === "/" || pathname === "/index.html") return "/" + game + "/index.html";
   if (game !== "hexforge" && pathname === "/assets/i18n-home.js") return "/" + game + pathname;
   if (game === "pisyedili") {
+    if (pathname === "/.well-known/assetlinks.json") return "/pisyedili/assetlinks.json";
     if (pathname === "/updates/" || pathname === "/updates/index.html") return "/pisyedili/updates/index.html";
     if (pathname === "/assets/i18n-updates.js") return "/pisyedili" + pathname;
   }
@@ -22,6 +23,11 @@ export function assetFor(request) {
 
 export default {
   async fetch(request, env, context) {
+    const url = new URL(request.url);
+    if (url.hostname === "hexforge.umitcagdas.com" && ["/indir","/indir/"].includes(url.pathname) &&
+        ["GET","HEAD"].includes(request.method) && !request.headers.has("Upgrade")) {
+      return Response.redirect("https://apps.apple.com/app/id6838192741", 302);
+    }
     const file = assetFor(request);
     if (!file) return fetch(request);
     context.passThroughOnException();

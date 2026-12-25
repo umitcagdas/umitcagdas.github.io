@@ -26,10 +26,14 @@ for (const [id, pkg, dir] of apps) {
   }
 }
 for (const page of ["arkadaslarla-pisti", "pisti-nasil-oynanir"]) {
-  assert(get("pistionline/" + page + ".html").includes("details?id=com.umitcagdas.pistionline"));
+  const guide = get("pistionline/" + page + ".html");
+  assert(guide.includes("details?id=com.umitcagdas.pistionline"));
+  assert(guide.includes("https://pisti.umitcagdas.com/indir/"));
 }
+assert(get("pisyedilionline/index.html").includes('href="https://pisyedili.umitcagdas.com/indir/">Telefonuna indir</a>'));
+assert(!get("projeler/index.html").includes("iPhone, iPad ve web · Penaltı düellosu"));
 for (const lang of ["", "de/", "el/", "en/", "es/", "fr/", "it/", "nl/", "pt/", "sq/"]) {
   const page = get("11-metre/" + lang + "index.html");
-  assert(page.includes("https://apps.apple.com/app/id6834427224") && page.includes("/oyna/?lang="));
+  assert(page.includes("https://apps.apple.com/app/id6834427224") && !page.includes("/oyna/"));
 }
 console.log("10 games, 13 listings, localized game pages and Pişti guides verified.");

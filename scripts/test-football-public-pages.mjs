@@ -30,7 +30,11 @@ for (const lang of languages) {
     const scriptPath = html.match(/<script defer src="([^"]+)"><\/script>/)[1];
     assert.equal(new URL(scriptPath, canonical).href, elevenOrigin + "/legacy-navigation.js");
     assert.doesNotMatch(html, /onbirmetre\.kobitron\.com|href="\/11-metre\//);
-    if (file === "index.html") assert.ok(html.includes(elevenOrigin + "/oyna/?lang=" + lang));
+    if (file === "index.html") {
+      assert.ok(html.includes('name="apple-itunes-app" content="app-id=6834427224"'));
+      assert.equal((html.match(/href="https:\/\/apps\.apple\.com\/app\/id6834427224"/g) || []).length, 1);
+      assert.ok(!html.includes("/oyna/"));
+    }
     if (file === "account-deletion.html") assert.ok(html.includes(elevenOrigin + "/hesap-sil?lang=" + lang));
     for (const host of legacyHosts) {
       const old = "https://" + host + "/11-metre" + languagePath + file + queryAndHash;

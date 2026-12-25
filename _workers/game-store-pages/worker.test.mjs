@@ -18,3 +18,20 @@ for (const game of ["batak", "hexforge", "pisyedili"]) {
     assert.equal(assetFor(new Request(root,{headers:{Upgrade:"websocket"}})),null);
   });
 }
+
+import worker from "./worker.mjs";
+test("only HexForge download URLs point to its fixed listing", async () => {
+  for (const method of ["GET","HEAD"]) for (const path of ["/indir","/indir/?lang=en&return=example"]) {
+    const result = await worker.fetch(new Request("https://hexforge.umitcagdas.com"+path,{method}));
+    assert.equal(result.status,302);
+    assert.equal(result.headers.get("location"),"https://apps.apple.com/app/id6838192741");
+  }
+});
+test("Android association belongs only to Pis Yedili", () => {
+  for (const game of ["batak","hexforge","pisyedili"]) {
+    const link="https://"+game+".umitcagdas.com/.well-known/assetlinks.json";
+    assert.equal(assetFor(new Request(link)),game === "pisyedili" ? "/pisyedili/assetlinks.json" : null);
+    assert.equal(assetFor(new Request(link,{method:"POST"})),null);
+    assert.equal(assetFor(new Request(link+"/")),null);
+  }
+});

@@ -105,6 +105,9 @@ export async function handle(request, env, send = fetch) {
   if (path !== null) return backendResponse(request, url, path, isSocket, send);
   if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
   if (url.hostname === eleven) {
+    if (url.pathname === '/indir' || url.pathname === '/indir/') {
+      return Response.redirect('https://apps.apple.com/app/id6834427224', 302);
+    }
     const document = localizedDocument(url, request);
     if (document) return document;
   }

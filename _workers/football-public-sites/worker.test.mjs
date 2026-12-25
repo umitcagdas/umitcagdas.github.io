@@ -93,3 +93,12 @@ test('existing legal, support and OAuth home links find the localized published 
     assert.equal(response.headers.get('location'),eleven+target);
   }
 });
+
+test('11 Metre download URLs lead directly to the fixed App Store listing', async () => {
+  for (const method of ['GET','HEAD']) for (const path of ['/indir','/indir/?lang=en&return=example']) {
+    const result = await handle(new Request(eleven + path,{method}),env);
+    assert.equal(result.status,302);
+    assert.equal(result.headers.get('location'),'https://apps.apple.com/app/id6834427224');
+  }
+  assert.equal((await handle(new Request(soccer+'/indir'),env)).status,200);
+});
